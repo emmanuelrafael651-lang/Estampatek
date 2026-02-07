@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTAMPATEK | Identidad Escolar</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#0a0a0a;
+  color:#f5f5f5;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* PARTICULAS: ESTRELLAS Y CORONAS */
+.particles{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+
+.particle{
+  position:absolute;
+  opacity:0.7;
+  animation:fall linear infinite;
+}
+
+.star::before{
+  content: "★";
+  color: gold;
+  font-size: 15px;
+  text-shadow:0 0 10px #c6a75e,0 0 25px #f5e6b3;
+}
+
+.crown::before{
+  content: "👑";
+  font-size: 18px;
+  color: gold;
+  text-shadow:0 0 10px #c6a75e,0 0 25px #f5e6b3;
+}
+
+@keyframes fall{
+  0%{ transform:translateY(-10px) translateX(0); opacity:0; }
+  50%{ opacity:1; }
+  100%{ transform:translateY(110vh) translateX(20px); opacity:0; }
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 10%;
+  background:rgba(0,0,0,0.5);
+  border-bottom:1px solid #c6a75e;
+  z-index:1000;
+  backdrop-filter:blur(5px);
+}
+
+nav h2{
+  color:#c6a75e;
+  letter-spacing:2px;
+  text-shadow:0 0 15px #c6a75e,0 0 25px #f5e6b3;
+  animation:blinkGlow 2s infinite;
+}
+
+nav a{
+  color:#f5f5f5;
+  text-decoration:none;
+  margin-left:30px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#c6a75e;
+  text-shadow:0 0 8px #c6a75e;
+}
+
+/* HEADER */
+header{
+  padding:180px 10% 120px;
+  text-align:center;
+  background:linear-gradient(to bottom,#000,#111);
+  position:relative;
+  z-index:1;
+}
+
+header h1{
+  font-size:3rem;
+  margin-bottom:20px;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#c6a75e,#f5e6b3,#c6a75e);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 20px #c6a75e,0 0 40px #f5e6b3;
+  animation:fadeUpGlow 1.2s ease forwards;
+}
+
+header p{
+  max-width:800px;
+  margin:auto;
+  font-size:1.2rem;
+  color:#f5f5f5;
+  line-height:1.6;
+  background:transparent;
+  animation:fadeUp 1.6s ease forwards;
+  text-shadow:0 0 6px #c6a75e;
+}
+
+/* SECTION */
+section{
+  padding:80px 10%;
+  position:relative;
+  z-index:1;
+  background:transparent;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.7rem;
+  margin-bottom:50px;
+  color:#c6a75e;
+  letter-spacing:1px;
+  text-shadow:0 0 15px #c6a75e,0 0 30px #f5e6b3;
+  animation:fadeUpGlow 1s ease forwards;
+}
+
+/* CARDS */
+.card{
+  background:rgba(17,17,17,0.5);
+  padding:40px;
+  border-radius:20px;
+  border:1px solid #2a2a2a;
+  box-shadow:0 0 20px rgba(198,167,94,0.2);
+  transition:0.5s;
+  opacity:0;
+  transform:translateY(40px);
+  backdrop-filter:blur(5px);
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.card:hover{
+  border-color:#c6a75e;
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 0 35px #c6a75e,0 0 60px #f5e6b3;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+}
+
+.highlight{
+  color:#c6a75e;
+  font-weight:bold;
+  text-shadow:0 0 12px #c6a75e;
+}
+
+/* MOTIVACION */
+.motivacion{
+  text-align:center;
+  background:rgba(17,17,17,0.55);
+  padding:100px 30px;
+  border-radius:25px;
+  border:1px solid #2a2a2a;
+  box-shadow:0 0 40px rgba(198,167,94,0.25);
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.6s;
+  backdrop-filter:blur(5px);
+}
+
+.motivacion.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.motivacion h2{
+  font-size:2.8rem;
+  margin-bottom:25px;
+  color:#c6a75e;
+  text-shadow:0 0 20px #c6a75e,0 0 35px #f5e6b3;
+}
+
+.motivacion p{
+  max-width:800px;
+  margin:auto;
+  font-size:1.3rem;
+  color:#f5f5f5;
+  line-height:1.8;
+  text-shadow:0 0 8px #c6a75e;
+}
+
+/* BOTON */
+.btn{
+  display:inline-block;
+  margin-top:40px;
+  padding:15px 50px;
+  background:#c6a75e;
+  color:#000;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:40px;
+  transition:0.3s;
+  box-shadow:0 0 0px #c6a75e;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+
+.btn:hover{
+  background:#e6c77d;
+  transform:translateY(-4px);
+  box-shadow:0 0 35px #c6a75e,0 0 60px #f5e6b3;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.95);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  z-index:2000;
+}
+
+.modal.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-content{
+  background:rgba(17,17,17,0.7);
+  padding:50px;
+  border-radius:20px;
+  max-width:700px;
+  text-align:center;
+  border:2px solid #c6a75e;
+  box-shadow:0 0 50px #c6a75e,0 0 70px #f5e6b3;
+  animation:fadeUpGlow 0.6s ease forwards;
+  backdrop-filter:blur(5px);
+}
+
+.modal-content h3{
+  font-size:2rem;
+  margin-bottom:20px;
+  color:#c6a75e;
+  text-shadow:0 0 20px #c6a75e,0 0 35px #f5e6b3;
+}
+
+.modal-content p{
+  color:#f5f5f5;
+  font-size:1.2rem;
+  margin-bottom:20px;
+  line-height:1.6;
+  text-shadow:0 0 10px #c6a75e;
+}
+
+.close-btn{
+  background:#c6a75e;
+  color:#000;
+  border:none;
+  padding:10px 25px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.close-btn:hover{
+  background:#e6c77d;
+  transform:translateY(-3px);
+  box-shadow:0 0 15px #c6a75e;
+}
+
+/* AGRADECIMIENTO */
+.agradecimiento{
+  padding:180px 30px;
+  text-align:center;
+  background:rgba(0,0,0,0.3);
+  border-top:2px solid #c6a75e;
+  box-shadow:0 0 50px #c6a75e inset;
+  backdrop-filter:blur(5px);
+  animation:fadeUpGlow 1s ease forwards;
+}
+
+.agradecimiento h2{
+  font-size:4rem;
+  margin-bottom:50px;
+  color:#c6a75e;
+  letter-spacing:3px;
+  text-shadow:0 0 30px #c6a75e,0 0 60px #f5e6b3;
+  animation:blinkGlow 2s infinite;
+}
+
+.agradecimiento p{
+  max-width:950px;
+  margin:auto;
+  font-size:1.5rem;
+  color:#f5f5f5;
+  line-height:1.9;
+  text-shadow:0 0 18px #c6a75e;
+}
+
+.profe{
+  display:block;
+  font-size:3.2rem;
+  margin:40px 0;
+  background:linear-gradient(90deg,#c6a75e,#f5e6b3,#c6a75e);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:bold;
+  letter-spacing:3px;
+  animation:blinkGlow 1.5s infinite;
+}
+
+/* COPYRIGHT */
+.copyright{
+  text-align:center;
+  padding:30px;
+  background:rgba(0,0,0,0.3);
+  color:#777;
+  border-top:1px solid #222;
+  backdrop-filter:blur(5px);
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(40px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeUpGlow{
+  from{ opacity:0; transform:translateY(40px) scale(0.9); filter:blur(2px);}
+  to{ opacity:1; transform:translateY(0) scale(1); filter:blur(0);}
+}
+
+@keyframes blinkGlow{
+  0%, 50%, 100%{ opacity:1; text-shadow:0 0 25px #c6a75e,0 0 50px #f5e6b3; }
+  25%, 75%{ opacity:0.5; text-shadow:0 0 5px #c6a75e; }
+}
+
+@keyframes pulse{
+  0%,100%{ transform:scale(1); box-shadow:0 0 20px #c6a75e; }
+  50%{ transform:scale(1.08); box-shadow:0 0 50px #f5e6b3; }
+}
+
+@media(max-width:600px){
+  header h1{ font-size:2.2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<nav>
+  <h2>ESTAMPATEK</h2>
+  <div>
+    <a href="#historia">Historia</a>
+    <a href="#mision">Propuesta</a>
+    <a href="#motivacion">Inspiración</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Proyecto de Identidad Escolar</h1>
+  <p>
+    ESTAMPATEK nace para transformar la <span class="highlight">falta de identidad escolar</span> en oportunidades.
+    Somos <span class="highlight">CCT45</span>, venados y semilleros del porvenir, impulsando creatividad, orgullo y liderazgo en cada estudiante.
+  </p>
+</header>
+
+<section id="historia">
+  <h2 class="section-title">Origen del Proyecto</h2>
+  <div class="card">
+    Detectamos que muchos estudiantes no se sentían representados ni conectados con su escuela. ESTAMPATEK surge para resolver esta problemática, ofreciendo un espacio donde cada estudiante puede expresar su identidad, fortalecer la comunidad y construir un futuro lleno de creatividad y acción.
+  </div>
+</section>
+
+<section id="mision">
+  <h2 class="section-title">Nuestra Propuesta</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 class="highlight">Diseño Estratégico</h3>
+      Creamos productos visuales auténticos que reflejan la esencia de nuestra comunidad estudiantil.
+    </div>
+    <div class="card">
+      <h3 class="highlight">Identidad</h3>
+      Fortalecemos el orgullo de ser venados y semilleros del porvenir, fomentando pertenencia y unidad.
+    </div>
+    <div class="card">
+      <h3 class="highlight">Impacto Estudiantil</h3>
+      Motivamos a que los jóvenes tomen acción, transformen su entorno y dejen una huella positiva.
+    </div>
+  </div>
+</section>
+
+<section id="motivacion">
+  <div class="motivacion">
+    <h2>Da tu Mejor Versión</h2>
+    <p>
+      Cada estudiante tiene el poder de transformar su entorno. ESTAMPATEK muestra que, al identificar problemas y proponer soluciones, podemos crear cambios reales y duraderos. La creatividad, la acción y la determinación son las herramientas que nos convierten en líderes y referentes de nuestra comunidad.
+    </p>
+    <button class="btn" id="openModal">Únete al Cambio</button>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>¡Inspírate y Transforma!</h3>
+    <p>
+      Los desafíos son oportunidades para crecer. Cada idea, esfuerzo y acción te acerca a tu mejor versión.
+      Con creatividad y determinación, cualquier estudiante puede dejar huella en su comunidad y fortalecer la identidad de CCT45.
+    </p>
+    <p>
+      Somos venados y semilleros del porvenir: cada paso cuenta, cada proyecto impacta, cada estudiante tiene poder para transformar.
+    </p>
+    <button class="close-btn" id="closeModal">Cerrar</button>
+  </div>
+</div>
+
+<section class="agradecimiento">
+  <h2>Agradecimiento Especial</h2>
+  <p>
+    Gracias a <span class="profe">Jorsh Creactivo</span>, profesor de Diseño Gráfico, por guiarnos, motivarnos y enseñarnos a ver los problemas como oportunidades. Su pasión y dedicación hicieron posible que ESTAMPATEK se convirtiera en un proyecto que fortalece la identidad escolar y el orgullo de cada estudiante de <span class="highlight">CCT45</span>. 
+    Cada venado y semillero del porvenir aprende que con creatividad, acción y compromiso, podemos dejar huella en nuestra comunidad.
+  </p>
+</section>
+
+<div class="copyright">
+  © 2026 ESTAMPATEK · Proyecto Académico
+</div>
+
+<script>
+// Partículas doradas
+for(let i=0;i<50;i++){
+  const star = document.createElement('div');
+  star.classList.add('particle','star');
+  star.style.left = Math.random()*100+'vw';
+  star.style.animationDuration = 5 + Math.random()*5 + 's';
+  star.style.fontSize = 10 + Math.random()*15 + 'px';
+  document.querySelector('.particles').appendChild(star);
+
+  const crown = document.createElement('div');
+  crown.classList.add('particle','crown');
+  crown.style.left = Math.random()*100+'vw';
+  crown.style.animationDuration = 6 + Math.random()*6 + 's';
+  crown.style.fontSize = 12 + Math.random()*18 + 'px';
+  document.querySelector('.particles').appendChild(crown);
+}
+
+// Animaciones scroll
+const elements = document.querySelectorAll('.card, .motivacion, .agradecimiento, .section-title');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.2 });
+elements.forEach(el => observer.observe(el));
+
+// Modal
+const openModal = document.getElementById('openModal');
+const closeModal = document.getElementById('closeModal');
+const modal = document.getElementById('modal');
+openModal.addEventListener('click', () => modal.classList.add('show'));
+closeModal.addEventListener('click', () => modal.classList.remove('show'));
+</script>
+
+</body>
+</html>
